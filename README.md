@@ -17,6 +17,9 @@ Bad Dream is a first-person horror game built in Unity 6. The project focuses on
 - First-person movement with walking, sprinting, and jumping
 - Smooth camera control and collision handling
 
+### Enemy
+- Patrolling AI using States wonder, chase, attack, search
+
 ### Interaction & Inventory
 - Object pickup and inventory management system
 - Interactive doors with key-based progression
