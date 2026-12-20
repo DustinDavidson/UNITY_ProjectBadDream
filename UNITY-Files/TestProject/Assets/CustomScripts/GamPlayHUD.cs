@@ -6,6 +6,7 @@ public class GamePlayHUD : MonoBehaviour
 
     public Image healthFill;
     public Image batteryFill;
+    public Image crosshair;
     public Player player;
     public FlashLight flashlight;
 

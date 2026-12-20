@@ -128,8 +128,8 @@ public class PlayerMovement : MonoBehaviour
         Debug.Log("E key pressed - attempting pickup");
         
         // Cast multiple rays in a cone pattern 
-        float coneAngle = 5f;       // total cone width in degrees
-        int numRays = 4;             // how many rays across the cone
+        float coneAngle = 3f;       // total cone width in degrees
+        int numRays = 3;             // how many rays across the cone
         float angleStep = coneAngle / (numRays - 1);
         float startAngle = -coneAngle / 2f; // start at left edge of cone
 

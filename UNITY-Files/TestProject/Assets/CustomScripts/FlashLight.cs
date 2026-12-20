@@ -5,11 +5,12 @@ public class FlashLight : MonoBehaviour
     public bool isOn = false; // flashlight state
     public float batteryLife = 100f; // battery life percentages
     public float maxBattery = 100f; // max allowable battery percentage
-    public float drainRate = 3f; // battery drain per second
-    public float rechargeRate = 5f; // battery recharge per second
+    public float drainRate = 5f; // battery drain per second
+    public float rechargeRate = 20f; // battery recharge per second
     public bool heldByPlayer = false; // is the flashlight held by the player
     public float startDim = 40f; // When the flashlight starts dimming
     public float maxBrightness = 1f;
+    public GameObject stalker; // reference to the stalker in the scene
     private Light flashlight;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -96,6 +97,23 @@ public class FlashLight : MonoBehaviour
         UpdateIntensity();
     }
 
+
+    public bool SeeStalker()
+    {
+        Vector3 toStalker = (stalker.transform.position - flashlight.transform.position);
+        float angle = Vector3.Angle(flashlight.transform.forward, toStalker);
+
+        if(angle > flashlight.innerSpotAngle / 2f)
+        {
+            return false;
+        }
+
+        if (Physics.Raycast(flashlight.transform.position, toStalker, out RaycastHit hit, flashlight.range))
+        {
+            return hit.collider.gameObject == stalker;
+        }
+        return false;
+    }
 
 
     // Function to change the intensity of the flashlight
