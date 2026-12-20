@@ -9,7 +9,7 @@ public class FlashLight : MonoBehaviour
     public float rechargeRate = 20f; // battery recharge per second
     public bool heldByPlayer = false; // is the flashlight held by the player
     public float startDim = 40f; // When the flashlight starts dimming
-    public float maxBrightness = 1f;
+    public float maxBrightness = 3f;
     public GameObject stalker; // reference to the stalker in the scene
     private Light flashlight;
 
@@ -123,6 +123,11 @@ public class FlashLight : MonoBehaviour
             brightness = Mathf.Clamp(brightness, 0f, 1f);
             flashlight.intensity = brightness * maxBrightness;
         }
+
+    public float BrightnessPercent()
+    {
+        return flashlight.intensity / maxBrightness;
+    }
 
     
 
